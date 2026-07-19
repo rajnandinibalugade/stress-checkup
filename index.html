@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindGuardian AI | Mental Health Awareness & Suicide Prevention</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1d2671);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+color:white;
+overflow-x:hidden;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+header h2{
+color:#00ffe5;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+margin-left:25px;
+transition:.3s;
+font-weight:500;
+}
+
+nav a:hover{
+color:#00ffe5;
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:0 10%;
+}
+
+.hero-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+width:100%;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.left{
+flex:1;
+}
+
+.left h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.left h1 span{
+color:#00ffe5;
+}
+
+.left p{
+font-size:18px;
+line-height:1.8;
+margin-bottom:30px;
+color:#ddd;
+}
+
+.btn{
+padding:14px 30px;
+border:none;
+border-radius:50px;
+background:#00ffe5;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+transition:.4s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 25px #00ffe5;
+}
+
+.right{
+flex:1;
+display:flex;
+justify-content:center;
+}
+
+.circle{
+width:350px;
+height:350px;
+border-radius:50%;
+background:rgba(255,255,255,.1);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:120px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(0,255,229,.5);
+animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-20px);
+}
+}
+
+section{
+padding:90px 10%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+color:#00ffe5;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+transition:.4s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px #00ffe5;
+}
+
+.card h3{
+margin:20px 0;
+color:#00ffe5;
+}
+
+.steps{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.step{
+background:rgba(255,255,255,.08);
+padding:30px;
+border-radius:15px;
+}
+
+.counter-box{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+margin-top:50px;
+}
+
+.counter{
+background:rgba(255,255,255,.08);
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+.counter h1{
+font-size:45px;
+color:#00ffe5;
+}
+
+.chat{
+max-width:700px;
+margin:auto;
+background:rgba(255,255,255,.08);
+padding:30px;
+border-radius:20px;
+}
+
+.messages{
+height:280px;
+overflow:auto;
+padding:15px;
+background:rgba(0,0,0,.2);
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.msg{
+margin:10px 0;
+padding:12px;
+border-radius:10px;
+}
+
+.user{
+background:#00ffe5;
+color:black;
+text-align:right;
+}
+
+.bot{
+background:#444;
+}
+
+.chat input{
+width:78%;
+padding:14px;
+border:none;
+border-radius:10px;
+}
+
+.chat button{
+padding:14px 20px;
+border:none;
+border-radius:10px;
+background:#00ffe5;
+font-weight:bold;
+cursor:pointer;
+}
+
+.tips{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.tip{
+background:rgba(255,255,255,.08);
+padding:25px;
+border-radius:20px;
+}
+
+.emergency{
+background:#ff3b5f;
+padding:50px;
+border-radius:20px;
+text-align:center;
+}
+
+.emergency h2{
+font-size:35px;
+margin-bottom:20px;
+}
+
+form{
+display:grid;
+gap:20px;
+max-width:700px;
+margin:auto;
+}
+
+form input,textarea{
+padding:15px;
+border:none;
+border-radius:10px;
+}
+
+footer{
+padding:30px;
+text-align:center;
+background:#111;
+margin-top:50px;
+}
+
+@media(max-width:900px){
+
+.hero{
+padding-top:120px;
+height:auto;
+}
+
+.left h1{
+font-size:40px;
+}
+
+.circle{
+width:280px;
+height:280px;
+font-size:90px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "9d47181c02d942f292d1e0c3f24368d1_940b4714-ac0b-486c-821d-2e9aa797db2b",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/9d47181c02d942f292d1e0c3f24368d1:940b4714-ac0b-486c-821d-2e9aa797db2b::",
+    chatOptions: {
+        agentId: "0dbbabb2-4462-42c1-8791-93c0e5ad3fab", 
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+        wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);                     
+</script>
+
+<header>
+
+<h2>🧠 MindGuardian AI</h2>
+
+<nav>
+<a href="#about">About</a>
+<a href="#features">Features</a>
+<a href="#chat">AI Chat</a>
+<a href="#tips">Tips</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="left">
+
+<h1>Agentic AI for <span>Mental Health</span> Awareness & Suicide Prevention</h1>
+
+<p>
+Empowering individuals with AI-driven emotional support,
+wellness guidance, awareness resources, and early-risk assistance.
+Together, we can build a healthier and more compassionate future.
+</p>
+
+<a href="#chat">
+<button class="btn">Talk with AI</button>
+</a>
+
+</div>
+
+<div class="right">
+
+<div class="circle">
+💙
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title">About Agentic AI</h2>
+
+<p style="text-align:center;font-size:18px;line-height:2;color:#ddd;">
+Agentic AI is an intelligent assistant capable of understanding emotions,
+providing mental wellness suggestions, recognizing distress signals,
+encouraging positive habits, and connecting users to appropriate support
+resources when needed.
+</p>
+
+<div class="counter-box">
+
+<div class="counter">
+<h1 class="count" data-target="24">0</h1>
+<p>Hours Support</p>
+</div>
+
+<div class="counter">
+<h1 class="count" data-target="100">0</h1>
+<p>Wellness Tips</p>
+</div>
+
+<div class="counter">
+<h1 class="count" data-target="95">0</h1>
+<p>Positive Guidance</p>
+</div>
+
+<div class="counter">
+<h1 class="count" data-target="1000">0</h1>
+<p>Awareness Resources</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<h2 class="title">Features</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>😊 Emotion Detection</h3>
+<p>Understands emotional patterns from conversations.</p>
+</div>
+
+<div class="card">
+<h3>💬 AI Companion</h3>
+<p>Friendly conversational support available anytime.</p>
+</div>
+
+<div class="card">
+<h3>📈 Mood Tracking</h3>
+<p>Visualizes mood trends to encourage self-awareness.</p>
+</div>
+
+<div class="card">
+<h3>🚨 Crisis Guidance</h3>
+<p>Encourages reaching trusted people and emergency services when needed.</p>
+</div>
+
+<div class="card">
+<h3>🧘 Meditation</h3>
+<p>Breathing exercises and mindfulness activities.</p>
+</div>
+
+<div class="card">
+<h3>📚 Self Help Library</h3>
+<p>Articles, coping strategies, and wellness education.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">How It Works</h2>
+
+<div class="steps">
+
+<div class="step">
+<h3>1. Start Conversation</h3>
+<p>User chats with AI companion.</p>
+</div>
+
+<div class="step">
+<h3>2. Understand Feelings</h3>
+<p>AI identifies emotional patterns.</p>
+</div>
+
+<div class="step">
+<h3>3. Personalized Support</h3>
+<p>Provides calming exercises and helpful suggestions.</p>
+</div>
+
+<div class="step">
+<h3>4. Crisis Detection</h3>
+<p>If high-risk language is detected, AI encourages contacting trusted people or emergency services.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="chat">
+
+<h2 class="title">AI Companion Demo</h2>
+
+<div class="chat">
+
+<div class="messages" id="messages">
+
+<div class="msg bot">
+Hello 👋<br><br>
+I'm MindGuardian AI.<br>
+How are you feeling today?
+</div>
+
+</div>
+
+<input type="text" id="text" placeholder="Type your feelings...">
+
+<button onclick="send()">Send</button>
+
+</div>
+
+</section>
+
+<section id="tips">
+
+<h2 class="title">Daily Wellness Tips</h2>
+
+<div class="tips">
+
+<div class="tip">
+🌞 Practice gratitude every morning.
+</div>
+
+<div class="tip">
+🚶 Walk for at least 20 minutes.
+</div>
+
+<div class="tip">
+🧘 Take slow deep breaths for 5 minutes.
+</div>
+
+<div class="tip">
+📖 Write your feelings in a journal.
+</div>
+
+<div class="tip">
+💧 Drink enough water.
+</div>
+
+<div class="tip">
+❤️ Stay connected with family and friends.
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="emergency">
+
+<h2>Need Immediate Help?</h2>
+
+<p>
+If you or someone you know is in immediate danger or may act on suicidal thoughts,
+contact your local emergency services or a trusted person immediately.
+An AI assistant cannot replace professional medical or emergency care.
+</p>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="title">Contact Us</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Email">
+
+<textarea rows="5" placeholder="Your Message"></textarea>
+
+<button class="btn">Submit</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<h3>MindGuardian AI</h3>
+
+<p>
+Agentic AI for Mental Health Awareness & Suicide Prevention
+</p>
+
+<p style="margin-top:10px;">
+Made with ❤️ to spread hope, awareness, and support.
+</p>
+
+</footer>
+
+<script>
+
+const counts=document.querySelectorAll('.count');
+
+counts.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.getAttribute('data-target');
+
+const c=+counter.innerText;
+
+const inc=target/100;
+
+if(c<target){
+
+counter.innerText=Math.ceil(c+inc);
+
+setTimeout(update,20);
+
+}
+
+else{
+
+counter.innerText=target;
+
+}
+
+}
+
+update();
+
+});
+
+function send(){
+
+let input=document.getElementById("text");
+
+let text=input.value.trim();
+
+if(text=="") return;
+
+let messages=document.getElementById("messages");
+
+messages.innerHTML+=`
+<div class="msg user">${text}</div>
+`;
+
+let reply="Thank you for sharing. 💙 Remember that your feelings are valid. Consider taking a few deep breaths, reaching out to someone you trust, and engaging in a calming activity. If you're feeling overwhelmed or unsafe, please contact a trusted person or local emergency services.";
+
+setTimeout(()=>{
+
+messages.innerHTML+=`
+<div class="msg bot">${reply}</div>
+`;
+
+messages.scrollTop=messages.scrollHeight;
+
+},700);
+
+input.value="";
+
+messages.scrollTop=messages.scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>
